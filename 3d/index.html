@@ -24,7 +24,7 @@ button[aria-pressed=true]{background:var(--eau);border-color:var(--eau);color:va
 #haut h1{margin:0;font-size:20px;line-height:1.15;font-weight:700}
 #haut p{margin:0;font-size:15px;color:var(--soft);flex:1 1 220px}
 #choix{display:flex;flex-wrap:wrap;gap:4px}
-#choix button{width:40px;padding:0;font-weight:600}
+#choix button{width:46px;padding:0;font-weight:600}
 </style>
 <header id="haut">
 <h1><a href="../index.html" style="color:inherit;text-decoration:none">Espace piscine en 3D</a></h1>
@@ -75,14 +75,11 @@ button[aria-pressed=true]{background:var(--eau);border-color:var(--eau);color:va
 {
 const $=i=>document.getElementById(i);
 const PROJETS=[
- {id:'a',t:'A. Piscine dans la salle vitrée, cour en jardin clos'},
- {id:'b',t:'B. Grand bassin dans la cour, cuisine d’été ouverte'},
- {id:'c',t:'C. Piscine sous une grande verrière'},
- {id:'d',t:'D. Piscine à gauche, jeux et bar à droite'},
- {id:'e',t:'E. Bassin dedans-dehors, cuisine au centre, jeux à droite'},
- {id:'f',t:'F. Piscine au cœur, boulodrome de deux pistes au jardin'},
- {id:'g',t:'G. Piscine au fond du jardin, boulodrome dans la cour'},
- {id:'h',t:'H. Bassin le long de la maison, halle de pétanque couverte'}];
+ {id:'b',t:'B. L’original : piscine dans la cour, cuisine d’été ouverte'},
+ {id:'b1',t:'B1. Le bien-être dans la salle vitrée, jacuzzi face à l’orangerie'},
+ {id:'b2',t:'B2. Le jacuzzi au bord de la piscine, grande salle de jeux'},
+ {id:'b3',t:'B3. Le jacuzzi dans l’orangerie, grand salon à droite'},
+ {id:'b4',t:'B4. La piscine couverte pour l’hiver, abri haut télescopique'}];
 const calme=matchMedia('(prefers-reduced-motion: reduce)');
 const cv=$('vue');
 THREE.ColorManagement.legacyMode=false; // couleurs hex lues en sRGB
@@ -237,7 +234,7 @@ $('bToits').onclick=()=>metToits(!toits);
 $('bNoms').onclick=()=>{noms=!noms;$('bNoms').setAttribute('aria-pressed',noms);dessine()};
 $('bSoleil').onclick=()=>{const o=$('soleil').hidden;$('soleil').hidden=!o;$('bSoleil').setAttribute('aria-pressed',o)};
 $('heure').oninput=$('saison').onchange=soleil;
-const lit=()=>{const h=location.hash.slice(1);return PROJETS.some(p=>p.id===h)?h:'d'};
+const lit=()=>{const h=location.hash.slice(1);return PROJETS.some(p=>p.id===h)?h:'b2'};
 addEventListener('hashchange',()=>{if(!cur||cur!==cache[lit()])montre(lit())});
 taille();soleil();montre(lit(),true);
 }
