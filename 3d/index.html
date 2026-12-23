@@ -23,8 +23,8 @@ button[aria-pressed=true]{background:var(--eau);border-color:var(--eau);color:va
 #haut{flex:none;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 #haut h1{margin:0;font-size:20px;line-height:1.15;font-weight:700}
 #haut p{margin:0;font-size:15px;color:var(--soft);flex:1 1 220px}
-#choix{display:flex;gap:6px}
-#choix button{width:46px;padding:0;font-weight:600}
+#choix{display:flex;flex-wrap:wrap;gap:4px}
+#choix button{width:40px;padding:0;font-weight:600}
 </style>
 <header id="haut">
 <h1><a href="../index.html" style="color:inherit;text-decoration:none">Espace piscine en 3D</a></h1>
@@ -79,7 +79,10 @@ const PROJETS=[
  {id:'b',t:'B. Grand bassin dans la cour, cuisine d’été ouverte'},
  {id:'c',t:'C. Piscine sous une grande verrière'},
  {id:'d',t:'D. Piscine à gauche, jeux et bar à droite'},
- {id:'e',t:'E. Bassin dedans-dehors, cuisine au centre, jeux à droite'}];
+ {id:'e',t:'E. Bassin dedans-dehors, cuisine au centre, jeux à droite'},
+ {id:'f',t:'F. Piscine au cœur, boulodrome de deux pistes au jardin'},
+ {id:'g',t:'G. Piscine au fond du jardin, boulodrome dans la cour'},
+ {id:'h',t:'H. Bassin le long de la maison, halle de pétanque couverte'}];
 const calme=matchMedia('(prefers-reduced-motion: reduce)');
 const cv=$('vue');
 THREE.ColorManagement.legacyMode=false; // couleurs hex lues en sRGB
